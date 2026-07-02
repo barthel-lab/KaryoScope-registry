@@ -54,6 +54,61 @@ databases:
     citation: "Ranallo-Benavidez TR, et al. KaryoScope: rapid, alignment-free sequence annotation for the pangenome era. bioRxiv 2026."
     maintained_by: "Barthel Lab, TGen"
 
+  - id: HKS_human_CHM13_v2
+    title: "KaryoScope human reference (CHM13) v2 — HKS index"
+    description: >
+      Same feature content as KS_human_CHM13_v2 (chromosome of origin,
+      satellite composition, interspersed repeats, subtelomeric structure,
+      gene boundaries, and acrocentric-specific features, built from the
+      T2T-CHM13v2.0 reference assembly), re-indexed with the HKS
+      (Hierarchical K-mer Sets) backend instead of KMC. HKS queries each
+      feature set separately to reduce peak memory and stores label names
+      directly in the index. Requires the `hks` binary on PATH and
+      KaryoScope with HKS support.
+    version: "2.0.0"
+    # TODO(publish): fill in once the HKS archive is uploaded to Zenodo.
+    release_date: "TBD"
+    karyoscope_min_version: "1.0.0"
+    default: false
+    taxonomy:
+      - genus: Homo
+        species: sapiens
+        common_name: human
+        ncbi_taxid: 9606
+    kmer:
+      size: 31
+      type: fixed
+      max_size: 31
+    feature_sets:
+      - chromosome
+      - region
+      - repeat
+      - subtelomeric
+      - gene
+      - acrocentric
+    roles:
+      chromosome_assignment: chromosome
+      region_assignment: region
+      centromere_detection: region
+    smoothing:
+      recommended_window_bp: 1000
+    tags:
+      - human
+      - cytogenetics
+      - CHM13
+      - HKS
+    # size_gb is provisional: the extracted database directory is ~24 GB;
+    # the archive size will be confirmed at upload time.
+    size_gb: 24.0
+    source: zenodo
+    # TODO(publish): replace the three placeholders below with the real
+    # Zenodo DOI, download URL, and archive SHA-256 after upload.
+    doi: "https://doi.org/10.5281/zenodo.PLACEHOLDER"
+    url: "https://zenodo.org/records/PLACEHOLDER/files/HKS_human_CHM13_v2.tar.gz?download=1"
+    sha256: "PLACEHOLDER"
+    citation: "Ranallo-Benavidez TR, et al. KaryoScope: rapid, alignment-free sequence annotation for the pangenome era. bioRxiv 2026. HKS index: Alanko JN, et al. Hierarchical genomic feature annotation with variable-length queries. bioRxiv 2026."
+    maintained_by: "Barthel Lab, TGen"
+
 # Community-contributed databases.
 # These are accepted with lighter review; quality is the contributor's responsibility.
 community_databases: []
