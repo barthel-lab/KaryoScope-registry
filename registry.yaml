@@ -97,15 +97,17 @@ databases:
       - cytogenetics
       - CHM13
       - HKS
-    # size_gb is provisional: the extracted database directory is ~24 GB;
-    # the archive size will be confirmed at upload time.
-    size_gb: 24.0
+    # Compressed archive size (extracted DB directory is ~24 GB).
+    size_gb: 13.3
     source: zenodo
-    # TODO(publish): replace the three placeholders below with the real
-    # Zenodo DOI, download URL, and archive SHA-256 after upload.
+    # sha256 is the hash of the generated archive
+    # (HKS_human_CHM13_v2.tar.gz, pigz-compressed). If the archive is
+    # ever repackaged, recompute it.
+    sha256: "4da29c348aaf4bc0808adb036c8557827bee798eb306cb0030f351d0a88b977b"
+    # TODO(publish): replace the DOI and URL placeholders once the archive
+    # is uploaded to Zenodo (the sha256 above already matches the archive).
     doi: "https://doi.org/10.5281/zenodo.PLACEHOLDER"
     url: "https://zenodo.org/records/PLACEHOLDER/files/HKS_human_CHM13_v2.tar.gz?download=1"
-    sha256: "PLACEHOLDER"
     citation: "Ranallo-Benavidez TR, et al. KaryoScope: rapid, alignment-free sequence annotation for the pangenome era. bioRxiv 2026. HKS index: Alanko JN, et al. Hierarchical genomic feature annotation with variable-length queries. bioRxiv 2026."
     maintained_by: "Barthel Lab, TGen"
 
