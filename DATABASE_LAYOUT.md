@@ -223,9 +223,11 @@ Before submitting a registry PR for a new database, validate locally:
 karyoscope info /path/to/KS_my_database_v1.tar.gz
 ```
 
-This reads the manifest, checks file presence and naming, verifies the
-KMC index opens, and reports any issues. Fix all reported issues before
-opening a registry PR.
+This reads the manifest and checks that the declared index files are present
+and correctly named for the database's `index.type` — KMC (`.kmc_pre` /
+`.kmc_suf`) or HKS (`.hksb` plus per-feature-set `.hksf` / `.hierarchy.txt`) —
+along with the required `colors.tsv`, `features.tsv`, and `hierarchy.tsv`, and
+reports any issues. Fix all reported issues before opening a registry PR.
 
 ## Versioning
 
