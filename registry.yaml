@@ -66,8 +66,7 @@ databases:
       directly in the index. Requires the `hks` binary on PATH and
       KaryoScope with HKS support.
     version: "2.0.0"
-    # TODO(publish): fill in once the HKS archive is uploaded to Zenodo.
-    release_date: "TBD"
+    release_date: "2026-07-02"
     karyoscope_min_version: "1.0.0"
     default: false
     taxonomy:
@@ -104,10 +103,11 @@ databases:
     # (HKS_human_CHM13_v2.tar.gz, pigz-compressed). If the archive is
     # ever repackaged, recompute it.
     sha256: "4da29c348aaf4bc0808adb036c8557827bee798eb306cb0030f351d0a88b977b"
-    # TODO(publish): replace the DOI and URL placeholders once the archive
-    # is uploaded to Zenodo (the sha256 above already matches the archive).
-    doi: "https://doi.org/10.5281/zenodo.PLACEHOLDER"
-    url: "https://zenodo.org/records/PLACEHOLDER/files/HKS_human_CHM13_v2.tar.gz?download=1"
+    # Zenodo new-version record 21150216 (version DOI below); the sha256 above
+    # matches the uploaded HKS_human_CHM13_v2.tar.gz. Verify the DOI/URL resolve
+    # after publishing.
+    doi: "https://doi.org/10.5281/zenodo.21150216"
+    url: "https://zenodo.org/records/21150216/files/HKS_human_CHM13_v2.tar.gz?download=1"
     citation: "Ranallo-Benavidez TR, et al. KaryoScope: rapid, alignment-free sequence annotation for the pangenome era. bioRxiv 2026. HKS index: Alanko JN, et al. Hierarchical genomic feature annotation with variable-length queries. bioRxiv 2026."
     maintained_by: "Barthel Lab, TGen"
 
