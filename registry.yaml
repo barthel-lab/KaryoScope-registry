@@ -104,8 +104,8 @@ databases:
     # ever repackaged, recompute it.
     sha256: "4da29c348aaf4bc0808adb036c8557827bee798eb306cb0030f351d0a88b977b"
     # Zenodo new-version record 21150216 (version DOI below); the sha256 above
-    # matches the uploaded HKS_human_CHM13_v2.tar.gz. Verify the DOI/URL resolve
-    # after publishing.
+    # matches the uploaded HKS_human_CHM13_v2.tar.gz. Published and verified:
+    # the DOI and download URL resolve.
     doi: "https://doi.org/10.5281/zenodo.21150216"
     url: "https://zenodo.org/records/21150216/files/HKS_human_CHM13_v2.tar.gz?download=1"
     citation: "Ranallo-Benavidez TR, et al. KaryoScope: rapid, alignment-free sequence annotation for the pangenome era. bioRxiv 2026. HKS index: Alanko JN, et al. Hierarchical genomic feature annotation with variable-length queries. bioRxiv 2026."
