@@ -100,7 +100,36 @@ declared in `manifest.yaml`:
 
 - **KMC indexes** (`index.type: kmc`): two files sharing a common basename,
   with extensions `.kmc_pre` and `.kmc_suf`. The basename is declared in
-  `manifest.yaml` (canonically `features`).
+  `manifest.yaml` (canonically `features`). One combined index covers all
+  feature sets; integer feature ids are translated to names via
+  `features.tsv`.
+
+- **HKS indexes** (`index.type: hks`): one shared base index plus **one
+  labeling and one hierarchy file per feature set**, all sharing the
+  `basename` declared in `manifest.yaml` (canonically `index/features`):
+
+  - `<basename>.hksb` — the base k-mer index (shared across feature sets).
+  - `<basename>.<feature_set>.hksf` — the label set for that feature set.
+  - `<basename>.<feature_set>.hierarchy.txt` — that feature set's label
+    hierarchy (edge list, `child<TAB>parent` per line), used by
+    `hks smooth`.
+
+  For example, a `basename` of `index/features` with feature sets
+  `chromosome` and `region` requires:
+
+      index/
+      ├── features.hksb
+      ├── features.chromosome.hksf
+      ├── features.chromosome.hierarchy.txt
+      ├── features.region.hksf
+      └── features.region.hierarchy.txt
+
+  HKS stores label names directly in the index (no integer-id translation
+  layer) and queries each feature set separately, which lowers peak memory.
+  Using an HKS database requires the `hks` binary on `PATH`. The top-level
+  `features.tsv`, `hierarchy.tsv`, and `colors.tsv` are still required (see
+  above): `colors.tsv` drives rendering, and `features.tsv`/`hierarchy.tsv`
+  are validated by the annotate pipeline.
 
 Other index types may be added in future KaryoScope versions; see the
 manifest schema for the up-to-date list.
@@ -121,8 +150,11 @@ version: "2.0.0"                       # Semver
 karyoscope_min_version: "1.0.0"        # Minimum KaryoScope version required
 
 index:
-  type: kmc                            # Index format ("kmc" is the only type in v1)
-  basename: index/features             # For type=kmc: KMC base path (no extension)
+  type: kmc                            # Index format: "kmc" or "hks"
+  basename: index/features             # Base path (no extension). For kmc: opens
+                                       # <basename>.kmc_pre/.kmc_suf. For hks: opens
+                                       # <basename>.hksb and, per feature set,
+                                       # <basename>.<fs>.hksf / .<fs>.hierarchy.txt
 
 hierarchy: hierarchy.tsv               # Path to hierarchy file (relative)
 features: features.tsv                 # Path to features file (relative)
@@ -130,7 +162,7 @@ colors: colors.tsv                     # Path to colors file (relative)
 
 kmer:
   size: 31                             # k-mer size used to query
-  type: fixed                          # "fixed" (KMC) or "variable" (future, e.g. HKS)
+  type: fixed                          # "fixed" (KMC) or "variable"
   max_size: 31                         # For type=fixed, equals size
 
 feature_sets:                          # Must match what's in features.tsv header
@@ -174,9 +206,11 @@ A few design notes for contributors and future maintainers:
   user. The id appears only in `manifest.yaml` and as the directory name.
 - **The `index/` subdirectory** isolates bulky binary files from small
   metadata, and reserves a place for index formats that need multiple files.
-- **The `index.type` discriminator** allows new index backends (e.g., HKS) to
-  be added without breaking existing databases. Each backend declares its own
-  paths inside `index:`.
+- **The `index.type` discriminator** lets different index backends (`kmc`,
+  `hks`) coexist without breaking existing databases. Each backend declares
+  its own paths inside `index:` and derives them from the shared `basename`.
+  The same k-mer content can be shipped as separate databases under each
+  backend (e.g. `KS_human_CHM13_v2` for KMC and `HKS_human_CHM13_v2` for HKS).
 - **The `roles:` section** lets non-human databases use different feature_set
   names for the same conceptual role (e.g., a database for a species without
   classical chromosome arms might still declare a `region_assignment`).
@@ -189,9 +223,11 @@ Before submitting a registry PR for a new database, validate locally:
 karyoscope info /path/to/KS_my_database_v1.tar.gz
 ```
 
-This reads the manifest, checks file presence and naming, verifies the
-KMC index opens, and reports any issues. Fix all reported issues before
-opening a registry PR.
+This reads the manifest and checks that the declared index files are present
+and correctly named for the database's `index.type` — KMC (`.kmc_pre` /
+`.kmc_suf`) or HKS (`.hksb` plus per-feature-set `.hksf` / `.hierarchy.txt`) —
+along with the required `colors.tsv`, `features.tsv`, and `hierarchy.tsv`, and
+reports any issues. Fix all reported issues before opening a registry PR.
 
 ## Versioning
 
