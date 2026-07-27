@@ -84,7 +84,16 @@
           "type": "array",
           "items": { "type": "string" }
         },
-        "size_gb": { "type": "number", "minimum": 0 },
+        "size_gb": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Size of the EXTRACTED database directory, in decimal GB (10^9 bytes) — the space the database occupies once installed. Entries written before download_size_gb existed sometimes used this for the archive instead; that is a bug in those entries, not an alternative reading."
+        },
+        "download_size_gb": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Size of the .tar.gz to download, in decimal GB. Optional; KaryoScope falls back to size_gb when absent. Installing needs size_gb + download_size_gb free at once, because the archive is only deleted after extraction succeeds."
+        },
         "source": { "type": "string" },
         "doi": { "type": "string" },
         "concept_doi": { "type": "string" },

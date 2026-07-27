@@ -46,7 +46,11 @@ databases:
       - human
       - cytogenetics
       - CHM13
+    # size_gb is the EXTRACTED database directory; download_size_gb is the
+    # .tar.gz. Installing peaks at the sum (~33.5 GB) because the archive is
+    # only deleted once extraction succeeds.
     size_gb: 17.2
+    download_size_gb: 16.3
     source: zenodo
     doi: "https://doi.org/10.5281/zenodo.20217996"
     url: "https://zenodo.org/records/20217996/files/KS_human_CHM13_v2.tar.gz?download=1"
@@ -96,8 +100,13 @@ databases:
       - cytogenetics
       - CHM13
       - HKS
-    # Compressed archive size (extracted DB directory is ~24 GB).
-    size_gb: 13.3
+    # The HKS archive compresses far better than the KMC one: 13.3 GB to
+    # download, 22.7 GB extracted (measured), so installing peaks at ~36 GB
+    # with both on disk. size_gb previously held the ARCHIVE size here, which
+    # read as the whole requirement and under-reported it by 9 GB; it is now
+    # the extracted size, consistent with the entry above.
+    size_gb: 22.7
+    download_size_gb: 13.3
     source: zenodo
     # sha256 is the hash of the generated archive
     # (HKS_human_CHM13_v2.tar.gz, pigz-compressed). If the archive is
