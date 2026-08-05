@@ -62,7 +62,10 @@ Notes:
   colors (e.g. `rDNA` in both `acrocentric` and `region`); the `feature_set`
   column disambiguates.
 
-### `features.tsv` (required)
+### `features.tsv` (required for `index.type: kmc`)
+
+HKS databases do not use this file and omit it; KaryoScope requires it only
+when `index.type` is `kmc`.
 
 Tab-separated file mapping numeric featureIDs (as emitted by `get_featureIDs`)
 to feature names for each feature set. The first column is the featureID,
@@ -127,9 +130,9 @@ declared in `manifest.yaml`:
   HKS stores label names directly in the index (no integer-id translation
   layer) and queries each feature set separately, which lowers peak memory.
   Using an HKS database requires the `hks` binary on `PATH`. The top-level
-  `features.tsv`, `hierarchy.tsv`, and `colors.tsv` are still required (see
-  above): `colors.tsv` drives rendering, and `features.tsv`/`hierarchy.tsv`
-  are validated by the annotate pipeline.
+  `hierarchy.tsv` and `colors.tsv` are still required (see above), but
+  `features.tsv` is not: it maps integer feature ids to names, and HKS
+  stores the names itself. Omit it from HKS archives.
 
 Other index types may be added in future KaryoScope versions; see the
 manifest schema for the up-to-date list.
@@ -157,7 +160,8 @@ index:
                                        # <basename>.<fs>.hksf / .<fs>.hierarchy.txt
 
 hierarchy: hierarchy.tsv               # Path to hierarchy file (relative)
-features: features.tsv                 # Path to features file (relative)
+features: features.tsv                 # Path to features file (relative).
+                                       # Required for type: kmc; omitted for type: hks
 colors: colors.tsv                     # Path to colors file (relative)
 
 kmer:
@@ -165,7 +169,8 @@ kmer:
   type: fixed                          # "fixed" (KMC) or "variable"
   max_size: 31                         # For type=fixed, equals size
 
-feature_sets:                          # Must match what's in features.tsv header
+feature_sets:                          # For kmc, must match the features.tsv header;
+                                       # for hks, the per-set index files
   - chromosome
   - region
   - repeat
@@ -220,14 +225,22 @@ A few design notes for contributors and future maintainers:
 Before submitting a registry PR for a new database, validate locally:
 
 ```bash
-karyoscope info /path/to/KS_my_database_v1.tar.gz
+tar -xzf KS_my_database_v1.tar.gz
+karyoscope info KS_my_database_v1/
 ```
+
+`karyoscope info` inspects a database *directory*; pointed at the archive it
+only reports the file size. Extract first.
 
 This reads the manifest and checks that the declared index files are present
 and correctly named for the database's `index.type` — KMC (`.kmc_pre` /
 `.kmc_suf`) or HKS (`.hksb` plus per-feature-set `.hksf` / `.hierarchy.txt`) —
-along with the required `colors.tsv`, `features.tsv`, and `hierarchy.tsv`, and
-reports any issues. Fix all reported issues before opening a registry PR.
+along with `colors.tsv`, `hierarchy.tsv`, and, for KMC databases,
+`features.tsv`. Fix all reported issues before opening a registry PR.
+
+Check that the extracted directory name matches the `id` in `manifest.yaml`
+and the `id` in your registry entry; `karyoscope download` installs the
+archive's top-level directory under that name.
 
 ## Versioning
 

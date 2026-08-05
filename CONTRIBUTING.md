@@ -32,7 +32,9 @@ and shared a KaryoScope-compatible database.
 
 Before submitting a registry entry, ensure your database archive conforms
 to the canonical layout described in [DATABASE_LAYOUT.md](DATABASE_LAYOUT.md).
-Validate locally with `karyoscope info <tarball>` before opening a PR.
+Validate locally before opening a PR by extracting the archive and running
+`karyoscope info` on the resulting directory — see
+[Validating a database archive](DATABASE_LAYOUT.md#validating-a-database-archive).
 
 ## Review process
 
