@@ -120,6 +120,64 @@ databases:
     citation: "Ranallo-Benavidez TR, et al. KaryoScope: rapid, alignment-free sequence annotation for the pangenome era. bioRxiv 2026. HKS index: Alanko JN, et al. Hierarchical genomic feature annotation with variable-length queries. bioRxiv 2026."
     maintained_by: "Barthel Lab, TGen"
 
+  - id: HKS_arabidopsis_ColCEN
+    title: "KaryoScope Arabidopsis reference (Col-CEN v1.2) — HKS index"
+    description: >
+      Chromosome of origin, centromere and arm structure, transposable-element
+      composition, and gene boundaries for Arabidopsis thaliana, built from the
+      Col-CEN v1.2 telomere-to-telomere assembly with its CEN180 satellite,
+      EDTA transposable-element, and Araport11 gene annotations. Covers Chr1-Chr5;
+      the organellar sequences ChrM and ChrC are excluded. Uses the HKS
+      (Hierarchical K-mer Sets) index, so the `hks` binary must be on PATH.
+      The structural feature set is `region` (CEN180, cen_gap, p_arm, q_arm);
+      there is no `subtelomeric` set as in the human databases. Rendering a
+      karyotype requires `--telo-motif CCCTAAA`, because plant telomeres are
+      TTTAGGG and the human default motif finds none. Rebuildable from published
+      sources with the recipe at
+      https://github.com/barthel-lab/KaryoScope/blob/v2.2.0/docs/recipes/arabidopsis-colcen.md
+    version: "1.2.0"
+    release_date: "2026-08-04"
+    karyoscope_min_version: "2.1.0"
+    default: false
+    taxonomy:
+      - genus: Arabidopsis
+        species: thaliana
+        common_name: Arabidopsis
+        ncbi_taxid: 3702
+    kmer:
+      size: 31
+      type: fixed
+      max_size: 31
+    feature_sets:
+      - chromosome
+      - repeat
+      - gene
+      - region
+    roles:
+      chromosome_assignment: chromosome
+      region_assignment: region
+      centromere_detection: region
+    smoothing:
+      recommended_window_bp: 1000
+    tags:
+      - arabidopsis
+      - plant
+      - Col-CEN
+      - HKS
+    # Measured: extracted directory 677,472,341 B; archive 456,846,155 B.
+    size_gb: 0.68
+    download_size_gb: 0.46
+    source: zenodo
+    sha256: "aa13d5688afe6e5b1805b65aae5752da988611d18ba50a1dfb2865b2d032a503"
+    # Own Zenodo concept record, not a version of the human-database concept
+    # (10.5281/zenodo.17873677), so this concept DOI always resolves to the
+    # latest Arabidopsis database.
+    doi: "https://doi.org/10.5281/zenodo.21800055"
+    concept_doi: "https://doi.org/10.5281/zenodo.21800054"
+    url: "https://zenodo.org/records/21800055/files/HKS_arabidopsis_ColCEN.tar.gz?download=1"
+    citation: "Ranallo-Benavidez TR, et al. KaryoScope: rapid, alignment-free sequence annotation for the pangenome era. bioRxiv 2026. HKS index: Alanko JN, et al. Hierarchical genomic feature annotation with variable-length queries. bioRxiv 2026. Assembly and centromere annotation: Naish M, et al. The genetic and epigenetic landscape of the Arabidopsis centromeres. Science 2021;374:eabi7489."
+    maintained_by: "Barthel Lab, TGen"
+
 # Community-contributed databases.
 # These are accepted with lighter review; quality is the contributor's responsibility.
 community_databases: []
